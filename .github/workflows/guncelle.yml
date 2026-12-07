@@ -1,0 +1,24 @@
+name: YouTube M3U Guncelle
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # Her 3 saatte bir linkleri yeniler
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Betigi calistir
+        run: python3 youtube_m3u.py
+      - name: Dosyayi kaydet
+        run: |
+          git config user.name "GitHub Bot"
+          git config user.email "bot@github.com"
+          git add youtube.m3u
+          git commit -m "YouTube M3U guncellendi" || exit 0
+          git push
