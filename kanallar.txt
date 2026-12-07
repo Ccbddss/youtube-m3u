@@ -1,0 +1,2 @@
+#EXTINF:-1 tvg-logo="https://ornek.com/logo1.png" group-title="Haber",TRT Haber
+https://www.youtube.com/@trthaber/live
